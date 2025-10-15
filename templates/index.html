@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Ticket Description Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    label, input, select, textarea { display: block; margin-top: 10px; width: 100%; }
+    textarea { height: 150px; }
+  </style>
+</head>
+<body>
+  <h2>Generate Ticket Description with AI</h2>
+  <form id="ticketForm">
+    <label>Title</label>
+    <input type="text" id="title" required>
+    
+    <label>Priority</label>
+    <select id="priority">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+      <option>Critical</option>
+    </select>
+    
+    <label>Issue Type</label>
+    <select id="issueType">
+      <option>Bug</option>
+      <option>Task</option>
+      <option>Improvement</option>
+    </select>
+    
+    <button type="submit">Generate Description</button>
+  </form>
+
+  <h3>Generated Description:</h3>
+  <textarea id="description" readonly></textarea>
+
+  <script>
+    document.getElementById('ticketForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const priority = document.getElementById('priority').value;
+      const issue_type = document.getElementById('issueType').value;
+
+      const res = await fetch('/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, priority, issue_type })
+      });
+
+      const data = await res.json();
+      document.getElementById('description').value = data.description;
+    });
+  </script>
+</body>
+</html>
